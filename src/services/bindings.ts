@@ -260,10 +260,16 @@ export type DnsOverrideOutcome =
   | { status: 'applied' }
   | { status: 'confirmation_required'; source: string }
 
-/**  Same wire shape as the updater plugin's JS `DownloadEvent`. */
+/**
+ *  Same wire shape as the updater plugin's JS `DownloadEvent`, plus `Installing` when the
+ *  install starts.
+ */
 export type DownloadEvent = DownloadEvent_Serialize | DownloadEvent_Deserialize
 
-/**  Same wire shape as the updater plugin's JS `DownloadEvent`. */
+/**
+ *  Same wire shape as the updater plugin's JS `DownloadEvent`, plus `Installing` when the
+ *  install starts.
+ */
 export type DownloadEvent_Deserialize =
   | {
       event: 'Started'
@@ -278,8 +284,12 @@ export type DownloadEvent_Deserialize =
       }
     }
   | { event: 'Finished' }
+  | { event: 'Installing' }
 
-/**  Same wire shape as the updater plugin's JS `DownloadEvent`. */
+/**
+ *  Same wire shape as the updater plugin's JS `DownloadEvent`, plus `Installing` when the
+ *  install starts.
+ */
 export type DownloadEvent_Serialize =
   | {
       event: 'Started'
@@ -294,6 +304,7 @@ export type DownloadEvent_Serialize =
       }
     }
   | { event: 'Finished' }
+  | { event: 'Installing' }
 
 /**  Operation associated with a pending failure. */
 export type FailedOperation =
@@ -416,6 +427,7 @@ export type IVerge_Deserialize = {
   enable_global_hotkey?: boolean | null
   home_cards?: JsonValue | null
   auto_close_connection?: boolean | null
+  auto_switch_selector_group?: boolean | null
   auto_check_update?: boolean | null
   default_latency_test?: string | null
   default_latency_timeout?: number | null
@@ -506,6 +518,7 @@ export type IVerge_Serialize = {
   enable_global_hotkey: boolean | null
   home_cards: JsonValue | null
   auto_close_connection: boolean | null
+  auto_switch_selector_group: boolean | null
   auto_check_update: boolean | null
   default_latency_test: string | null
   default_latency_timeout: number | null
@@ -608,7 +621,6 @@ export type NetworkInterfaceView_Serialize = {
 }
 
 export type NoticeStatus =
-  | 'info'
   | 'import_sub_url::ok'
   | 'import_sub_url::error'
   | 'set_config::error'
